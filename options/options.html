@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>抖音评论助手 - 设置</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #111; }
+    h1 { font-size: 18px; }
+    p.hint { color: #555; font-size: 13px; line-height: 1.5; }
+    label { display: block; font-weight: 600; margin-top: 16px; margin-bottom: 6px; }
+    textarea { width: 100%; min-height: 88px; box-sizing: border-box; padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 8px; }
+    .row { margin-top: 12px; }
+    button { padding: 10px 18px; border-radius: 8px; border: none; background: #111; color: #fff; cursor: pointer; font-size: 14px; }
+    button:hover { opacity: 0.92; }
+    #status { margin-top: 12px; font-size: 13px; color: #0a7; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>抖音创作者评论助手 · 设置</h1>
+  <p class="hint">
+    本扩展为<strong>方案 B</strong>：只负责生成草稿并填入输入框；<strong>发送必须由你手动点击</strong>，以降低违规风险。<br />
+    三套话术不按关键词匹配：在评论面板中会<strong>轮流使用</strong>模板 1 → 2 → 3 → 1 …
+  </p>
+
+  <label for="t1">模板 1</label>
+  <textarea id="t1"></textarea>
+
+  <label for="t2">模板 2</label>
+  <textarea id="t2"></textarea>
+
+  <label for="t3">模板 3</label>
+  <textarea id="t3"></textarea>
+
+  <label for="cooldownHours">同一用户冷却（小时）</label>
+  <p class="hint">默认 24：同一昵称在冷却时间内不会再建议生成回复（按本地记录）。</p>
+  <div class="row">
+    <input id="cooldownHours" type="number" min="1" max="168" step="1" style="width:120px;padding:8px;border-radius:8px;border:1px solid #ccc;" />
+  </div>
+
+  <label for="replyBtnText">页面上「回复」按钮文字（用于识别）</label>
+  <p class="hint">若页面改版，可改成你看到的按钮文案，例如 <code>回复</code> 或 <code>去回复</code>。</p>
+  <input id="replyBtnText" type="text" style="width:100%;max-width:320px;padding:8px;border-radius:8px;border:1px solid #ccc;" />
+
+  <label for="batchReplyText">批量回复统一文案</label>
+  <p class="hint">用于“批量准备”流程，在批量回复弹窗中自动填入。</p>
+  <textarea id="batchReplyText"></textarea>
+
+  <label for="batchSelectLimit">批量勾选人数上限</label>
+  <p class="hint">平台当前上限是 20，建议保持 20。</p>
+  <div class="row">
+    <input id="batchSelectLimit" type="number" min="1" max="20" step="1" style="width:120px;padding:8px;border-radius:8px;border:1px solid #ccc;" />
+  </div>
+
+  <div class="row">
+    <button id="save" type="button">保存</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

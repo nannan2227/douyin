@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "抖音创作者评论助手（方案B）",
+  "version": "1.0.0",
+  "description": "在创作者中心评论页识别评论，按模板生成回复草稿并填入输入框；发送需你手动确认。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://creator.douyin.com/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "抖音评论助手"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://creator.douyin.com/*"],
+      "js": ["content/assistant.js"],
+      "css": ["content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
